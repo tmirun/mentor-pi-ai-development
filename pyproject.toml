@@ -8,3 +8,8 @@ dependencies = [
     "mujoco==4.0.1",
     "pyserial>=3.5",
 ]
+
+[dependency-groups]
+notebook = [
+    "notebook>=7,<8",
+]

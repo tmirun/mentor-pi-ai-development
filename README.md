@@ -4,6 +4,25 @@
 
 从 mini-ai 通过 `ssh pro-ai.home` 登录，在 pro-ai 的 `~/projects/me/mentor-pi-ai-development` 中修改和测试。提交并推送后，再回到 mini-ai 拉取同一分支。详见 [开发约定](AGENTS.md)。
 
+## Jupyter Notebook
+
+在 pro-ai 的项目根目录执行：
+
+```bash
+./start-jupyter-notebook.sh
+```
+
+首次启动时，uv 会按 `uv.lock` 安装 Notebook 和项目依赖。服务监听 `0.0.0.0`，从端口 `8888` 开始，遇到占用会自动换端口。就绪后终端会打印带登录 token 的链接：
+
+| 从哪里连接 | 在客户端怎么打开 |
+| --- | --- |
+| 局域网（LAN） | 电脑连到与 pro-ai 相同的局域网，在浏览器打开终端的 **LAN** 链接（地址形如 `http://192.168.1.94:8888/tree`）。 |
+| VPN | 先连接能访问 pro-ai 的 WireGuard VPN，再打开终端的 **VPN** 链接（地址形如 `http://10.0.1.3:8888/tree`）。如果 VPN 通过路由器转发到局域网，也可使用可达的 LAN 链接。 |
+
+复制包含 `?token=…` 的完整链接即可登录；链接以本次启动输出为准。打开 [mentorpi.ipynb](mentorpi.ipynb)，按 `Shift+Enter` 即可用项目的 Python 内核运行仿真示例。
+
+终端按 `Ctrl+C` 并确认即可停止。要指定起始端口，可运行 `JUPYTER_PORT=8890 ./start-jupyter-notebook.sh`。
+
 ## MentorPi 实机连接
 
 MentorPi 实机地址为 `rcar.home`，在可解析该主机名的网络中通过 SSH 连接：

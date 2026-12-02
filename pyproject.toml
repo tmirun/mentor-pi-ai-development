@@ -12,4 +12,5 @@ dependencies = [
 [dependency-groups]
 notebook = [
     "notebook>=7,<8",
+    "torch==2.15.0",
 ]

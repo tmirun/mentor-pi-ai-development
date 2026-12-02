@@ -21,6 +21,8 @@
 
 复制包含 `?token=…` 的完整链接即可登录；链接以本次启动输出为准。打开 [mentorpi.ipynb](mentorpi.ipynb)，按 `Shift+Enter` 即可用项目的 Python 内核运行仿真示例。
 
+[第六课.ipynb](第六课.ipynb) 用 PyTorch 训练小车到达目标。运行全部单元格后，训练开始时会打印设备名：有可用的 CUDA 显卡时，策略网络和价值网络在 GPU 上训练；否则使用 CPU。MuJoCo 物理仿真在 CPU 上运行。
+
 终端按 `Ctrl+C` 并确认即可停止。要指定起始端口，可运行 `JUPYTER_PORT=8890 ./start-jupyter-notebook.sh`。
 
 ## MentorPi 实机连接
